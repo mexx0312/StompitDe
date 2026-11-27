@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stoMP IT – Got a bug? Stomp it!</title>
+<meta name="description" content="stoMP IT: Software, Apps und Games – maßgeschneidert, pragmatisch und mit Humor. Technologie für bessere Prozesse.">
+<meta name="theme-color" content="#1c1d20">
+<link rel="icon" type="image/jpeg" href="assets/logo-instagram.jpg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{
+  --board:#42454b; --slate:#383b41; --frame:#1c1d20;
+  --chalk:#f3efe8; --chalk-dim:#c2bdb1; --chalk-line:rgba(243,239,232,.42); --chalk-faint:rgba(243,239,232,.14);
+  --orange:#ff6a13; --orange-txt:#ff8a3d; --ink:#17181a;
+  --sketch-r:255px 18px 225px 18px/18px 225px 18px 255px;
+  --sketch-r2:18px 225px 18px 255px/255px 18px 225px 18px;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --scribble:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8c30-5 62-6 96-3s66 3 98-2' fill='none' stroke='%23ff6a13' stroke-width='3.5' stroke-linecap='round' vector-effect='non-scaling-stroke' opacity='.9'/%3E%3Cpath d='M12 10.5c40-3 90-3 150-1' fill='none' stroke='%23ff6a13' stroke-width='1.5' stroke-linecap='round' vector-effect='non-scaling-stroke' opacity='.45'/%3E%3C/svg%3E");
+  --scribble-chalk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8c30-5 62-6 96-3s66 3 98-2' fill='none' stroke='%23f3efe8' stroke-width='3.5' stroke-linecap='round' vector-effect='non-scaling-stroke' opacity='.55'/%3E%3Cpath d='M12 10.5c40-3 90-3 150-1' fill='none' stroke='%23f3efe8' stroke-width='1.5' stroke-linecap='round' vector-effect='non-scaling-stroke' opacity='.3'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font-family:Inter,system-ui,sans-serif;font-size:1.0625rem;line-height:1.7;color:var(--chalk);
+  background:
+    radial-gradient(1200px 600px at 15% 8%,rgba(255,255,255,.035),transparent 70%),
+    radial-gradient(900px 500px at 90% 55%,rgba(255,255,255,.025),transparent 70%),
+    var(--noise),var(--board)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.accent{color:var(--orange)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-100px;z-index:100;background:var(--chalk);color:var(--ink);padding:10px 18px;border-radius:6px;font-weight:600}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--orange-txt);outline-offset:3px}
+
+/* Typografie */
+h1,h2,h3{font-family:"Roboto Slab",Georgia,serif;font-weight:700;color:var(--chalk)}
+h1{font-size:clamp(2.4rem,5vw,3.9rem);line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,3.2vw,2.5rem);line-height:1.2;margin:4px 0 16px}
+h3{font-size:1.2rem;line-height:1.35}
+.eyebrow,.tag,.board-title,.board li,.step::before,.quote{font-family:Caveat,"Segoe Print",cursive;text-shadow:0 0 .6px currentColor,0 0 6px rgba(243,239,232,.10)}
+.eyebrow{font-size:1.75rem;color:var(--orange);line-height:1.2}
+.tag{display:inline-block;font-size:1.6rem;color:var(--orange);transform:rotate(-1.5deg);margin-bottom:10px;line-height:1.2}
+.lead{font-size:1.2rem;line-height:1.6;color:var(--chalk-dim);max-width:34em}
+.sub{color:var(--chalk-dim);max-width:34em;font-size:1.0625rem}
+.head{max-width:680px;margin-bottom:56px}
+
+/* Komponenten */
+.sketch{position:relative;border:1.5px solid var(--chalk-line);border-radius:var(--sketch-r);background:rgba(0,0,0,.23)}
+.sketch::after{content:"";position:absolute;inset:-3px -1px -2px -4px;border:1px solid var(--chalk-faint);border-radius:var(--sketch-r2);pointer-events:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--orange);color:var(--ink);font-family:inherit;font-weight:600;font-size:1rem;line-height:1.4;padding:14px 26px;min-height:44px;border-radius:6px;border:1.5px solid transparent;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s;text-align:center}
+.btn:hover{background:var(--orange-txt)}
+.btn.ghost{background:transparent;border-color:var(--chalk-line);color:var(--chalk)}
+.btn.ghost:hover{background:transparent;border-color:var(--orange)}
+.btn-sm{padding:9px 18px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.cta.center{justify-content:center}
+.ico{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1.5px solid var(--chalk-line);border-radius:47% 53% 49% 51%/52% 48% 52% 48%;line-height:1}
+.ico span{font-size:1.3rem;filter:grayscale(1) brightness(1.35) contrast(.9);opacity:.9}
+.logo-tile{display:block;background:#fff;border-radius:8px;padding:3px;line-height:0}
+.logo-tile img{width:100%;height:auto;max-width:150px;border-radius:5px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:var(--frame);border-bottom:1px solid rgba(243,239,232,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;border-radius:8px}
+.brand .logo-tile{width:48px;height:48px;flex:none}
+.wordmark{font-family:"Roboto Slab",Georgia,serif;font-weight:700;font-size:1.35rem;letter-spacing:-.02em;color:var(--chalk);white-space:nowrap}
+.wordmark b{color:var(--orange-txt)}
+.links{display:flex;gap:28px;align-items:center;font-size:.95rem;color:var(--chalk-dim)}
+.links a:not(.btn){transition:color .15s}
+.links a:not(.btn):hover{color:var(--chalk);text-decoration:underline;text-underline-offset:6px}
+@media(max-width:720px){.links a:not(.btn){display:none}}
+
+/* Sektionen */
+section{padding:clamp(88px,11vw,144px) 0}
+.alt .sketch{background:rgba(0,0,0,.16)}
+.alt{background:var(--noise),var(--slate);border-block:1px solid rgba(243,239,232,.06)}
+
+/* HERO */
+.hero{padding:128px 0 120px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+.hero .wrap>*{min-width:0}
+h1 em{font-style:normal;color:var(--orange);background:var(--scribble) no-repeat left 100%/100% .32em;padding-bottom:.12em}
+.hero .lead{margin:26px 0 34px}
+.chips{margin-top:38px;font-size:.9rem;color:var(--chalk-dim);line-height:1.6}
+.chips span{display:inline}
+.chips span+span::before{content:"·";margin:0 .6em}
+.board{padding:40px 36px}
+.board-title{font-size:2rem;font-weight:500;line-height:1.15;margin-bottom:14px}
+.board .under{height:10px;width:60%;background:var(--scribble-chalk) no-repeat left center/100% 100%;margin:-4px 0 22px}
+.board ul{list-style:none}
+.board li{font-size:1.55rem;display:flex;gap:14px;align-items:flex-start;margin:12px 0;line-height:1.2}
+.board li i{flex:none;width:24px;height:24px;border:1.5px solid var(--chalk-line);border-radius:var(--sketch-r);display:grid;place-items:center;color:var(--orange-txt);font-style:normal;font-size:1rem;margin-top:3px;text-shadow:none}
+.board .logo-tile{width:96px;height:96px;margin:24px 0 0 auto;padding:4px}
+
+/* Leistungen */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{padding:36px 32px}
+.card .ico{margin-bottom:20px}
+.card h3{margin-bottom:8px}
+.card p{color:var(--chalk-dim);font-size:1rem}
+
+/* Projekte */
+.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.p{padding:28px;display:flex;flex-direction:column}
+.p-head{display:flex;align-items:center;gap:14px}
+.p .ico{width:40px;height:40px}
+.kind{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--orange-txt)}
+.p h3{font-size:1.25rem;margin:18px 0 8px}
+.p p{color:var(--chalk-dim);font-size:.95rem}
+.p-feat{grid-column:1/-1;padding:36px 32px}
+.p-feat p{font-size:1.05rem;max-width:44em}
+
+/* Ablauf */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:s}
+.step{background:var(--scribble-chalk) no-repeat top/100% 10px;padding-top:22px}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font-size:2.4rem;line-height:1.2;color:var(--orange)}
+.step h3{margin:2px 0 6px}
+.step p{color:var(--chalk-dim);font-size:.95rem}
+
+/* Über */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.about>*{min-width:0}
+.quote{padding:40px;font-size:1.9rem;line-height:1.3}
+.quote small{display:block;margin-top:14px;font-family:Inter,system-ui,sans-serif;font-size:.875rem;line-height:1.6;color:var(--chalk-dim);text-shadow:none}
+
+/* Kontakt */
+.contact-box{max-width:760px;margin:0 auto;padding:64px 40px;text-align:center}
+.contact-box h2{margin:4px 0 16px}
+.contact-box .sub{margin:0 auto 32px}
+.contact-box .accent{background:var(--scribble) no-repeat left 100%/100% .3em;padding-bottom:.1em}
+
+/* Footer */
+footer{background:var(--frame);padding:40px 0;color:var(--chalk-dim);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.foot-l{display:flex;align-items:center;gap:14px}
+.foot-l .logo-tile{width:40px;height:40px;flex:none;padding:2px}
+footer a{transition:color .15s}
+footer a:hover{color:var(--orange-txt);text-decoration:underline;text-underline-offset:4px}
+
+/* Responsive */
+@media(max-width:960px){
+  .hero .wrap{grid-template-columns:1fr}
+  .board{max-width:520px}
+  .grid3{grid-template-columns:1fr;max-width:640px}
+  .proj,.steps{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:1fr;gap:40px}
+}
+@media(max-width:600px){
+  .wrap{padding:0 20px}
+  section{padding:72px 0}
+  .hero{padding:80px 0 72px}
+  .proj,.steps{grid-template-columns:1fr}
+  .contact-box{padding:44px 22px}
+  .board{padding:32px 24px}
+  .quote{padding:32px 24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<nav aria-label="Hauptnavigation">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="stoMP IT – zur Startseite"><span class="logo-tile"><img src="assets/logo-instagram.jpg" width="150" height="150" alt="stoMP IT Logo"></span><span class="wordmark" aria-hidden="true">sto<b>MP</b> IT</span></a>
+    <div class="links">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#projekte">Projekte</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#kontakt" class="btn btn-sm">Kontakt</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="tag">Got a bug? Stomp it! <span aria-hidden="true">🥾</span></div>
+      <h1>Software, die Probleme <em>zertritt</em> – nicht erzeugt.</h1>
+      <p class="lead">Apps, Games und interne Tools, die wirklich zu deinem Alltag passen. Pragmatisch gebaut, mit Humor entwickelt und ohne Buzzword-Bingo.</p>
+      <div class="cta">
+        <a href="#kontakt" class="btn">Projekt besprechen</a>
+        <a href="#projekte" class="btn ghost">Meine Projekte ansehen</a>
+      </div>
+      <div class="chips"><span>Apps</span><span>Games</span><span>Interne Tools</span><span>Prozess-Automatisierung</span></div>
+    </div>
+    <div class="board sketch">
+      <p class="board-title">Sie brauchen nicht<br>immer eine App.</p>
+      <div class="under"></div>
+      <ul>
+        <li><i aria-hidden="true">✓</i>Manchmal reicht ein besserer Prozess.</li>
+        <li><i aria-hidden="true">✓</i>Manchmal ein kleines internes Tool.</li>
+        <li><i aria-hidden="true">✓</i>Und manchmal tatsächlich eine App.</li>
+      </ul>
+      <span class="logo-tile"><img src="assets/logo-instagram.jpg" width="150" height="150" alt="stoMP IT Logo"></span>
+    </div>
+  </div>
+</section>
+
+<section id="leistungen">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Was ich mache</div>
+      <h2>Bessere Prozesse. Schnellere Mitarbeiter. Bessere Software.</h2>
+      <p class="sub">Ich höre erst zu, dann baue ich. Du bekommst die Lösung, die du brauchst – nicht die größte, die ich verkaufen könnte.</p>
+    </div>
+    <div class="grid3">
+      <div class="card sketch"><div class="ico"><span aria-hidden="true">📱</span></div><h3>Apps</h3><p>Native Android-Apps und Web-Apps – von der Idee über das Design bis zum Release im Store.</p></div>
+      <div class="card sketch"><div class="ico"><span aria-hidden="true">⚙️</span></div><h3>Interne Tools & CRM</h3><p>Kleine, schnelle Werkzeuge, die lästige Handarbeit ersetzen. Kein Overhead, nur das, was dein Team nutzt.</p></div>
+      <div class="card sketch"><div class="ico"><span aria-hidden="true">🎮</span></div><h3>Games</h3><p>Kleine, charmante Spiele mit Suchtpotenzial – vom Prototyp bis zum polierten Release.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projekte" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Projekte</div>
+      <h2>Was bei stoMP IT entsteht</h2>
+      <p class="sub">Ein Einblick in Apps, Plattformen und Games aus der Werkstatt. Viele davon laufen lokal auf dem Gerät – ohne Konto und ohne Tracking.</p>
+    </div>
+    <div class="proj">
+      <article class="p p-feat sketch"><div class="p-head"><div class="ico"><span aria-hidden="true">✈️</span></div><div class="kind">Plattform</div></div><h3>TravelOps</h3><p>Eine moderne Betriebsplattform für Reisebüros: Vorgänge, Buchungen und Aufgaben übersichtlich an einem Ort statt in Tabellen.</p></article>
+      <article class="p sketch"><div class="p-head"><div class="ico"><span aria-hidden="true">📔</span></div><div class="kind">Android-App</div></div><h3>TravelJournal</h3><p>Ein Reisetagebuch mit Karte im Mittelpunkt. Funktioniert auch offline, ganz ohne Konto.</p></article>
+      <article class="p sketch"><div class="p-head"><div class="ico"><span aria-hidden="true">🏠</span></div><div class="kind">Android-Apps</div></div><h3>Flatle</h3><p>Rund ums Wohnen, getrennt für Mieter und Vermieter: Aufgaben, Kosten und Dokumente sicher organisiert.</p></article>
+      <article class="p sketch"><div class="p-head"><div class="ico"><span aria-hidden="true">💊</span></div><div class="kind">Android-App</div></div><h3>TimeToTake</h3><p>Die Erinnerung für Medikamente, wenn der Zeitpunkt zählt – auch für Angehörige.</p></article>
+      <article class="p sketch"><div class="p-head"><div class="ico"><span aria-hidden="true">🤝</span></div><div class="kind">Android-App</div></div><h3>DitchDebts</h3><p>Private Schulden und Forderungen im Blick, offline und ohne Werbung.</p></article>
+      <article class="p sketch"><div class="p-head"><div class="ico"><span aria-hidden="true">🎨</span></div><div class="kind">Android-App</div></div><h3>ColorKids</h3><p>Eine Ausmal-App für Kinder: viele Motive, kein Konto, keine Werbung, kein Tracking.</p></article>
+      <article class="p sketch"><div class="p-head"><div class="ico"><span aria-hidden="true">🐍</span></div><div class="kind">Game</div></div><h3>Neon Worms</h3><p>Das Wurmspiel im Neon-Look: solo gegen Bots oder mit Freunden im Multiplayer.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="ablauf">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">So läuft's</div>
+      <h2>Vom Problem zur Lösung in vier Schritten</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Zuhören</h3><p>Wir klären, wo es wirklich hakt – oft ist das Problem ein anderes als gedacht.</p></div>
+      <div class="step"><h3>Konzept</h3><p>Kurzer, ehrlicher Vorschlag: Prozess, Tool oder App? Mit Aufwand und Ergebnis.</p></div>
+      <div class="step"><h3>Bauen</h3><p>Schnelle Iterationen mit sichtbaren Zwischenständen. Du bist von Anfang an dabei.</p></div>
+      <div class="step"><h3>Stomp!</h3><p>Release, Einweisung, Support. Bugs werden zertreten – versprochen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap about">
+    <div>
+      <div class="eyebrow">Wer steckt dahinter?</div>
+      <h2>Max Paskal</h2>
+      <p class="sub">Entwickler hinter stoMP IT. Ich baue Software, die im Alltag funktioniert – für Menschen, die keine Lust auf komplizierte Systeme haben. Dabei kombiniere ich klassische Entwicklung mit KI-Werkzeugen, um schneller und günstiger zum Ziel zu kommen.</p>
+    </div>
+    <div class="quote sketch">„Es gibt 10 Arten von Menschen: Die, die Binärcode verstehen, und die, die ihn nicht verstehen.“<small>… und für beide baue ich gerne Software. 🙂</small></div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap">
+    <div class="contact-box sketch">
+      <div class="eyebrow">Bereit?</div>
+      <h2>Got a bug? <span class="accent">Stomp it!</span></h2>
+      <p class="sub">Erzähl mir kurz, wo es hakt. Ich melde mich mit einer ehrlichen Einschätzung – unverbindlich.</p>
+      <div class="cta center">
+        <a class="btn" href="mailto:info@stompit.de">info@stompit.de</a>
+        <a class="btn ghost" href="https://www.instagram.com/stompit.de/" target="_blank" rel="noopener">@stompit.de auf Instagram<span class="sr-only"> (öffnet in neuem Tab)</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-l">
+      <span class="logo-tile"><img src="assets/logo-instagram.jpg" width="150" height="150" alt="stoMP IT Logo"></span>
+      <div>© <span id="y"></span> Stomp IT UG (haftungsbeschränkt)</div>
+    </div>
+    <div><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
