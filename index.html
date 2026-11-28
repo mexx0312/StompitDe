@@ -132,6 +132,18 @@ h1 em{font-style:normal;color:var(--orange);background:var(--scribble) no-repeat
 .contact-box{max-width:760px;margin:0 auto;padding:64px 40px;text-align:center}
 .contact-box h2{margin:4px 0 16px}
 .contact-box .sub{margin:0 auto 32px}
+.cform{text-align:left;display:grid;gap:16px;margin:0 auto 8px;max-width:600px}
+.cform .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cform label{display:grid;gap:6px;font-size:.9rem;color:var(--chalk-dim)}
+.cform input[type=text],.cform input[type=email],.cform textarea{font:inherit;font-size:1rem;color:var(--chalk);background:rgba(0,0,0,.25);border:1.5px solid var(--chalk-line);border-radius:8px;padding:12px 14px;width:100%;box-sizing:border-box;min-height:44px}
+.cform textarea{resize:vertical}
+.cform .consent{display:flex;gap:12px;align-items:flex-start;font-size:.85rem}
+.cform .consent input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--orange)}
+.cform .consent a{color:var(--orange-txt);text-decoration:underline}
+.cform .btn{justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:600}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.contact-box .or{margin:28px 0 14px;color:var(--chalk-dim);font-size:.9rem}
+@media (max-width:600px){.cform .row2{grid-template-columns:1fr}}
 .contact-box .accent{background:var(--scribble) no-repeat left 100%/100% .3em;padding-bottom:.1em}
 
 /* Footer */
@@ -269,8 +281,20 @@ footer a:hover{color:var(--orange-txt);text-decoration:underline;text-underline-
       <div class="eyebrow">Bereit?</div>
       <h2>Got a bug? <span class="accent">Stomp it!</span></h2>
       <p class="sub">Erzähl mir kurz, wo es hakt. Ich melde mich mit einer ehrlichen Einschätzung – unverbindlich.</p>
+      <form class="cform" action="kontakt.php" method="post" accept-charset="utf-8">
+        <div class="row2">
+          <label>Name<input type="text" name="name" required maxlength="100" autocomplete="name"></label>
+          <label>E-Mail<input type="email" name="email" required maxlength="200" autocomplete="email"></label>
+        </div>
+        <label>Nachricht<textarea name="message" required minlength="10" maxlength="5000" rows="5"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="t" value="">
+        <label class="consent"><input type="checkbox" name="consent" required><span>Ich stimme zu, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
+        <button class="btn" type="submit">Nachricht senden</button>
+      </form>
+      <p class="or">oder direkt:</p>
       <div class="cta center">
-        <a class="btn" href="mailto:info@stompit.de">info@stompit.de</a>
+        <a class="btn ghost" href="mailto:info@stompit.de">info@stompit.de</a>
         <a class="btn ghost" href="https://www.instagram.com/stompit.de/" target="_blank" rel="noopener">@stompit.de auf Instagram<span class="sr-only"> (öffnet in neuem Tab)</span></a>
       </div>
     </div>
@@ -289,6 +313,7 @@ footer a:hover{color:var(--orange-txt);text-decoration:underline;text-underline-
 </footer>
 
 <script>
+document.querySelector('.cform input[name=t]').value=Date.now();
 document.getElementById('y').textContent=new Date().getFullYear();
 </script>
 </body>
